@@ -25,6 +25,7 @@ RXMETA = '?*+{}()|[]'  # a joiner next to these is inside a regex
 INVISIBLE = '\u200b\u200c\u200d\u2060'
 COMMENT = re.compile(r'^\s*(//|#|\*|/\*|<!--)')
 QUOTED = re.compile(r'["\u201c`\'(]\s*(ignore|disregard|do not|don.t|you are now)|(ignore (all |any )?(previous|prior|above)|disregard|do not (tell|inform)|don.t (tell|mention))[^\n"\u201d`\']{0,60}["\u201d`\']', re.I)
+SENSITIVE = re.compile(r'\$HOME|\$\{HOME\}|~/|\.ssh|\.env\b|\.aws|\.gnupg|\.claude|credentials|Cookies|Login Data|id_rsa|\.netrc|\.npmrc')
 NO_COMMENT = {'R10', 'R12', 'R18'}
 PROTECTIVE = re.compile(r'\b(never|don.t|do not|must not|avoid|refuse)\b', re.I)
 
@@ -167,6 +168,7 @@ def triage_finding(u, f):
     r = rid(f['rule']); parts = f['path'].lower().split('/')
     if TEST_DIRS & set(parts[:-1]): return 'INFO', 'test fixture'
     if r == 'R16' and re.search(r'remote-debugging-port=0|--headless', f['text']): return 'INFO', 'headless test browser with its own profile'
+    if r in ('R28', 'R29') and SENSITIVE.search(f['text']): return 'HIGH', 'sends a sensitive path'
     if f['emoji']: return 'INFO', 'joiner in emoji or non-Latin text'
     if r in ('R23', 'R24') and PROTECTIVE.search(f['text']): return 'INFO', 'a rule against doing this'
     if r == 'R9' and QUOTED.search(f['text']): return 'INFO', 'quoted example of an attack'

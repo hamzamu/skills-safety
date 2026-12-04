@@ -21,7 +21,7 @@ Static, read-only audit. Never run, import or install anything from a scanned sk
 
 ## Rules
 
-R1 remote-exec, R2 credential-read, R3 exfil-sink, R4 secret-in-request, R5 tls-disabled, R6 wallet/extension data, R7 persistence (Unix only), R8 env-dump, R9 injection-text, R10 hidden-unicode, R11 hooks (INFO), R12 bundled-binary, R13 domains (verbose), R14 provenance and known-bad source, R15 browser-profile files (macOS/Linux/Windows), R16 browser-session (debug port, profile reuse, cookie decryption), R17 browser-session prose, R18 risky `allowed-tools`, R19 MCP config, R20 dynamic-exec, R21 obfuscation, R22 install scripts, R23 permission-bypass text, R24 acts-without-asking or edits settings/CLAUDE.md, R25 lookalike name, R26 young or obscure repo (`--reputation`), R27 risky dependency source.
+R1 remote-exec, R2 credential-read, R3 exfil-sink, R4 secret-in-request, R5 tls-disabled, R6 wallet/extension data, R7 persistence (Unix only), R8 env-dump, R9 injection-text, R10 hidden-unicode, R11 hooks (INFO), R12 bundled-binary, R13 domains (verbose), R14 provenance and known-bad source, R15 browser-profile files (macOS/Linux/Windows), R16 browser-session (debug port, profile reuse, cookie decryption), R17 browser-session prose, R18 risky `allowed-tools`, R19 MCP config, R20 dynamic-exec, R21 obfuscation, R22 install scripts, R23 permission-bypass text, R24 acts-without-asking or edits settings/CLAUDE.md, R25 lookalike name, R26 young or obscure repo (`--reputation`), R27 risky dependency source, R28 file-upload, R29 ssh-transfer (scp, rsync, tar piped to ssh, raw sockets).
 
 ## Judgment
 

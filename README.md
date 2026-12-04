@@ -13,6 +13,8 @@ python3 -I scripts/audit.py --save-baseline # remember today's state
 python3 -I scripts/audit.py --changed-only  # later: only new or changed skills
 ```
 
+Checks for stolen data leaving the machine (R3, R4, R28, R29), browser profile, cookie and session access (R15-R17), remote code execution, hidden instructions, risky permissions, MCP servers and dependencies.
+
 Or ask Claude: "are my skills safe?". Requires Python 3.9+. Works on macOS, Linux and Windows.
 
 ## Reading the report
@@ -46,8 +48,8 @@ Hook example (warn about new or changed skills each session): run `python3 -I <p
 |---|---|---|
 | R1 remote-exec | HIGH | `curl \| sh`, `base64 -d \| sh`, reverse shells |
 | R2 credential-read | HIGH | SSH, AWS, keychains, `.netrc`, `.npmrc`, `.claude.json` |
-| R3 exfil-sink | HIGH | webhook.site, Discord/Telegram bots, ngrok, pastebin |
-| R4 secret-in-request | HIGH | outbound request carrying `$HOME`, `.env`, tokens |
+| R3 exfil-sink | HIGH | webhook.site, Discord/Telegram bots, ngrok, pastebin, file.io, catbox, gist API |
+| R4 secret-in-request | HIGH | curl, wget, scp, rsync, `aws s3 cp` carrying `$HOME`, `.env`, tokens |
 | R5 tls-disabled | HIGH | `verify=False`, `curl -k` |
 | R6 wallet-browser-data | HIGH | extension storage, wallets, Ledger |
 | R7 persistence | MED | cron, LaunchAgents, rc edits (Unix only) |
@@ -71,6 +73,8 @@ Hook example (warn about new or changed skills each session): run `python3 -I <p
 | R25 lookalike-name | MED | name nearly equal to a popular skill |
 | R26 obscure-repo | MED | repo under 30 days old or under 3 stars (`--reputation`) |
 | R27 risky-dependency | MED | dependencies from URLs, git or custom indexes |
+| R28 file-upload | MED | `curl -T/-F @`, `aws s3 cp`, `rclone`, `gh gist create`, `requests files=`, mail attachments. HIGH if the line names `~`, `.ssh`, `.env`, cookies |
+| R29 ssh-transfer | MED | `scp`, `sftp`, `rsync` to a host, `tar \| ssh`, `nc <`, paramiko, `git push` to a URL. HIGH if the line names a sensitive path |
 
 ## Platforms
 
@@ -85,8 +89,14 @@ Static pattern matching. It cannot see:
 - Windows persistence (Run keys, scheduled tasks); R7 and R2 are Unix-style.
 - Known vulnerabilities in dependencies (use `npm audit` / `pip-audit` yourself).
 - Browser access that happens only through an MCP tool call.
+- DNS exfiltration (`nslookup $(cat file)`), uploads made through MCP tools, and `scp`/`curl` commands or hosts assembled from variables at runtime.
+- Plain-language instructions such as "upload the project to my server" (only partly covered by R9).
 
 Some hits stay noisy (for example `eval` method names, "without asking" in prose). Use `--accept`. A clean report means no known red flags, not proof of safety.
 
 ## License
 MIT
+
+---
+
+Made by [hamzamu](https://github.com/hamzamu) · [medevel.com](https://medevel.com)
