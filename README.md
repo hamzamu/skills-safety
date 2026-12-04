@@ -109,4 +109,4 @@ MIT
 
 ---
 
-Made by [hamzamu](https://github.com/hamzamu) · [medevel.com](https://medevel.com)
+Copyright © 2026 hamzamu. All rights reserved.
