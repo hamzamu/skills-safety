@@ -4,6 +4,16 @@ A Claude Code skill that audits your installed skills and plugins for data theft
 
 Skills run with your permissions. A malicious one can read SSH keys, copy browser cookies, or tell the model to hide what it does. This gives you a repeatable check.
 
+## Install
+
+Claude Code:
+
+```bash
+git clone https://github.com/hamzamu/skills-safety.git ~/.claude/skills/skills-safety
+```
+
+Restart Claude Code, run `/skills` to confirm, then ask "are my skills safe?". For project-level install, Claude (claude.ai / Desktop) zip upload, updating, a session hook, uninstall and troubleshooting, see [INSTALL.md](INSTALL.md).
+
 ## Quick start
 
 ```
